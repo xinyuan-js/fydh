@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>飞弹对轰</title>
+  <link rel="stylesheet" href="/css/app.css?v=20260624-9">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <p class="eyebrow">FYDH · ONLINE</p>
+        <h1>飞弹对轰</h1>
+      </div>
+      <span id="connection" class="status offline">未连接</span>
+    </header>
+
+    <section id="login-view" class="panel compact">
+      <h2>进入游戏</h2>
+      <form id="login-form">
+        <label>玩家昵称 <input id="nickname" maxlength="20" value="玩家" required></label>
+        <div class="login-actions">
+          <button type="submit">进入联机大厅</button>
+          <button id="local-game-button" class="secondary" type="button">单机双人</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="lobby-view" class="hidden">
+      <div class="toolbar">
+        <div>
+          <p class="eyebrow">公共大厅</p>
+          <h2>房间列表</h2>
+        </div>
+        <form id="create-form" class="inline-form">
+          <input id="room-name" maxlength="30" placeholder="房间名称">
+          <select id="max-players" aria-label="最大人数">
+            <option value="2">2 人</option>
+            <option value="4" selected>4 人</option>
+            <option value="6">6 人</option>
+            <option value="8">8 人</option>
+          </select>
+          <button type="submit">创建房间</button>
+        </form>
+      </div>
+      <div id="room-list" class="room-grid"></div>
+    </section>
+
+    <section id="room-view" class="panel room-panel hidden">
+      <div class="toolbar room-toolbar">
+        <div>
+          <p class="eyebrow">当前房间</p>
+          <h2 id="current-room-name">-</h2>
+          <p id="current-room-meta" class="muted"></p>
+        </div>
+        <div class="actions">
+          <button id="ready-button" type="button">准备</button>
+          <button id="start-button" type="button">开始游戏</button>
+          <button id="rematch-button" type="button" class="hidden">再来一局</button>
+          <button id="leave-button" class="secondary" type="button">退出房间</button>
+        </div>
+      </div>
+      <div class="room-layout">
+        <aside class="roster-panel">
+          <div class="section-title">
+            <span>房间成员</span>
+            <small>PLAYER LIST</small>
+          </div>
+          <div id="player-list" class="player-list"></div>
+        </aside>
+        <div class="game-stage">
+          <div id="waiting-panel" class="waiting-panel">
+            <span class="waiting-icon">⌛</span>
+            <strong>等待玩家准备</strong>
+            <p>所有成员准备后，房主即可开始游戏。</p>
+          </div>
+          <section id="battle-view" class="battle hidden">
+            <div class="battle-hud">
+              <span><small>回合</small><strong id="battle-round">1</strong></span>
+              <span class="turn-indicator"><small>行动玩家</small><strong id="battle-turn">-</strong></span>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="battle-canvas" width="1200" height="650"></canvas>
+            </div>
+            <div class="fire-controls">
+              <div class="aim-instruction">
+                <strong>↑ ↓ 调整角度 · ← → 移动</strong>
+                <span>按住空格蓄力，松开立即发射</span>
+              </div>
+              <div class="aim-readout">
+                <span>角度 <strong id="angle-value">45°</strong></span>
+                <span>力度 <strong id="power-value">0</strong></span>
+                <span>移动力 <strong id="move-value">120</strong></span>
+              </div>
+              <div class="battle-buttons">
+                <button class="secondary" data-action="move-left" type="button">←</button>
+                <button class="secondary" data-action="angle-up" type="button">角度＋</button>
+                <button class="secondary" data-action="angle-down" type="button">角度－</button>
+                <button class="secondary" data-action="move-right" type="button">→</button>
+              </div>
+              <button id="charge-button" type="button">按住蓄力</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <aside id="notice" class="notice hidden"></aside>
+  </main>
+  <script src="/js/app.js?v=20260624-9"></script>
+</body>
+</html>
